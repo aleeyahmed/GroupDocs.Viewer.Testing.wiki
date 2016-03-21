@@ -55,7 +55,7 @@ When this application starts, it hits the default action “Convert” on “Hom
  `")
 
 Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code, 
-("`
+<b>
 
 
 
@@ -64,7 +64,7 @@ Then, Convert Action on the Home Controller simple returns the view for Convert 
             return View();
 
         }
-`") 
+</b> 
 Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
 
 1:
