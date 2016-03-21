@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 
 Technical Evaluation Assignment for the position of Support Developer at Aspose Pty Ltd to Create a Document Viewer in ASP.NET using GroupDocs.Viewer 3.0.0 API, ASP.NET by Ali Ahmed Sahi
 
@@ -13,11 +13,11 @@ AutoCAD
 Image files (TIFF, JPG, BMP, GIF, TIFF, etc.)
 and many more formats.
 
-Background
+# Background
 
 I Cretated this application as a Assignment for the postion of Support Developer as Aspose Pty Ltd.
 
-Solution
+# Solution
 
 I Created Document View Using GroupDocs.Viewer 3.0.0, MVC ASP.NET, C#, Javascript, JQuery, Razor in Visual Studio 2015.
 
@@ -27,11 +27,11 @@ You can see doucment with verticle scroll bar, you can see Total no of Pages in 
 
 On /Home Page You can see a sample file converted by GroupDocs.Viewer, if you do not want to upload new file you can the sample here.
 
-Using Application
+# Using Application
 
 You will need .NET Framework 4.5.2 and Visual Studio 2015 to run this application.
 
-Code Behind Explanation
+# Code Behind Explanation
 
 I am using MCV(Model View Controller), when application starts its first hits the a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
 
