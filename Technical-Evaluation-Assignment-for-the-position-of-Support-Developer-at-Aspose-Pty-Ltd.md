@@ -55,18 +55,21 @@ Then, Convert Action on the Home Controller simple returns the view for Convert 
 
 Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
 1:
-{
+
 @{
     ViewBag.Title = "Convet File ";
  }
  <h2>@ViewBag.Title.</h2>
  <h3>@ViewBag.Message</h3>
-}
+
 ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
+
 Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag.Message.
 
 2:
-{
+
+
+
 @using (Html.BeginForm("Convert",
                                     "Home",
                                     FormMethod.Post,
@@ -78,7 +81,7 @@ Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag
     <br><br>
     @ViewBag.Message
 }
-}
+
 
 Here, I am using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer and Save files in Project. This form performs  [HttpPost] action when user hits  “Convert File” (Submit) button, here the control moves to the Http Post Action  Convert(HttpPostedFileBase file) on Home Controller, here is the Action Code,
 
