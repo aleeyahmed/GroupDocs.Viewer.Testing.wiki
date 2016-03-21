@@ -28,4 +28,236 @@ You can see doucment with verticle scroll bar, you can see Total no of Pages in 
 On /Home Page You can see a sample file converted by GroupDocs.Viewer, if you do not want to upload new file you can the sample here.
 
 Using Application
+
 You will need .NET Framework 4.5.2 and Visual Studio 2015 to run this application.
+
+Code Behind Explanation
+
+I am using MCV(Model View Controller), when application starts its first hits the a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
+
+When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
+  public static void RegisterRoutes(RouteCollection routes)
+        {
+            routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+
+            routes.MapRoute(
+                name: "Default",
+                url: "{controller}/{action}/{id}",
+                defaults: new { controller = "Home", action = "Convert", id = UrlParameter.Optional }
+            );
+        }
+Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code,
+  public ActionResult Convert()
+        {
+            return View();
+
+        }
+
+Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
+1:
+
+@{
+    ViewBag.Title = "Convet File ";
+}
+<h2>@ViewBag.Title.</h2>
+<h3>@ViewBag.Message</h3>
+
+ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
+Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag.Message.
+
+2:
+
+@using (Html.BeginForm("Convert",
+                                    "Home",
+                                    FormMethod.Post,
+                                    new { enctype = "multipart/form-data" }))
+{
+    <label for="file">Upload File:</label>
+    <input type="file" name="file" id="file" /><br><br>
+    <input type="submit" value="Convert File" />
+    <br><br>
+    @ViewBag.Message
+}
+
+Here, I am using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer and Save files in Project. This form performs  [HttpPost] action when user hits  “Convert File” (Submit) button, here the control moves to the Http Post Action  Convert(HttpPostedFileBase file) on Home Controller, here is the Action Code,
+
+2.1:
+
+public ActionResult Convert(HttpPostedFileBase file)
+        {
+            if (file != null && file.ContentLength > 0)
+            {
+
+                string path = Path.Combine(Server.MapPath("~/Content/WordFiles/"),
+                                           Path.GetFileName(file.FileName));
+                file.SaveAs(path);
+                UploadedFiles.myList.Clear();
+                ViewGenerator.RenderDocumentAsImages(path);
+               
+                ViewBag.Message = "File Converted successfully";
+
+            }
+            else
+            {
+                ViewBag.Message = "You have not specified a file.";
+            }
+            return View();
+        }
+
+2.1.1
+
+In this action it first checks for null or empty files, then it creates the path for file to save it in project using 
+“Path.Combine(Server.MapPath("~/Content/WordFiles/"),
+                                           Path.GetFileName(file.FileName));”
+2.1.2
+
+Then it saves the “file  file.SaveAs(path);”
+
+2.1.3 
+
+Then it clear the list of old files Uploaded and converted in project “UploadedFiles.myList.Clear();”
+2.1.4 
+
+Then I am calling GroupDocs.Viewer API send it the path of newly saved path to convert the file “ViewGenerator.RenderDocumentAsImages(path);”
+
+2.1.5
+
+I am Converting Document to Images using GroupDocs.Viewer API
+“  public static void RenderDocumentAsImages(String DocumentName,String DocumentPassword=null)
+        {
+            //ExStart:RenderAsImage
+            //Get Configurations
+            ViewerConfig config = Utilities.GetConfigurations();
+
+            // Create image handler 
+            ViewerImageHandler imageHandler = new ViewerImageHandler(config);
+            
+            // Guid implies that unique document name 
+            string guid = DocumentName;
+            
+            //Initialize ImageOptions Object
+            ImageOptions options = new ImageOptions();
+
+            // Set password if document is password protected. 
+            if (!String.IsNullOrEmpty(DocumentPassword))
+                options.Password = DocumentPassword;
+
+            //Get document pages in image form
+            List<PageImage> Images = imageHandler.GetPages(guid, options);
+          
+            foreach (PageImage image in Images)
+            {
+                //Save each image at disk
+                Utilities.SaveAsImage(image.PageNumber + "_" + DocumentName, image.Stream);
+            }
+            //ExEnd:RenderAsImage
+
+        }
+
+      ”
+
+2.1.6:
+
+When I am saving the converted File using “Utilities.SaveAsImage(image.PageNumber + "_" + DocumentName, image.Stream);” in this function 
+
+“public static void SaveAsImage(String imageName, Stream imageContent)
+        {
+            try
+            {
+                //ExStart:SaveAsImage
+                // extract the image from stream
+                Image img = Image.FromStream(imageContent);
+                
+                //save the image in the form of jpeg
+                img.Save(Path.Combine(Path.GetFullPath(HttpContext.Current.Server.MapPath("~/Content/images/")), Path.GetFileNameWithoutExtension(imageName))+(imageName.Remove(1)) + ".Jpeg", ImageFormat.Jpeg);
+                UploadedFiles.myList.Add((Path.GetFileNameWithoutExtension(imageName)) + (imageName.Remove(1)) + ".Jpeg");
+                //ExEnd:SaveAsImage
+            }
+            catch (System.Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }”
+
+In this function I am Saving files to the “Content/images” Folder using this code
+
+“    img.Save(Path.Combine(Path.GetFullPath(HttpContext.Current.Server.MapPath("~/Content/images/")), Path.GetFileNameWithoutExtension(imageName))+(imageName.Remove(1)) + ".Jpeg", ImageFormat.Jpeg);
+”
+
+Then, I am adding the newly added converted files path into a list to display them on View 
+“   UploadedFiles.myList.Add((Path.GetFileNameWithoutExtension(imageName)) + (imageName.Remove(1)) + ".Jpeg");
+              ”
+
+
+So now we have now completed Uploading the new File, Saving it in our Project, Converting the newly saved file and saving the converted files path in List to display them on User Interface.
+
+2.2
+
+Now I want to display newly created images and apply pagination on it, for pagination I am using J Query “jquery.paging.min.js”, “jquery.easy-paging.js” and “jquery.paging.js” files. And I am loading my Model to get the list of Images “@model UploadedFiles”
+
+
+@using GroupDocs.Viewer.Testing.Models
+@model  UploadedFiles
+
+<div class="row">
+    <div class="col-lg-2" style="height:500px; margin-top:100px">
+        <h4>
+            <div id="output1"></div>
+            <ol id="paging">
+                <li>Prev</li>
+                <li>Page #n</li>
+                <li>Page #n</li>
+                <li>Next</li>
+            </ol>
+            <div id="output"></div>
+        </h4>
+    </div>
+    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script src="~/Content/jquery.paging.js"></script>
+    <script src="~/Content/jquery.easy-paging.js"></script>
+    <script src="~/Content/jquery.paging.min.js"></script>
+
+
+
+2.3
+
+Here I am using Razor to use C# foreach loop to loop through in UploadedFiles.myList and display these images, and count to provide each file a unique name.
+
+    @{int count = 0; }
+    <div class="col-md-10 text-center " style="overflow:scroll; height:1000px; border:groove;">
+        @{
+            foreach (string list in UploadedFiles.myList)
+            {
+                count++;
+                <h3>@count</h3>
+                <img id="img+@count.ToString()" src="/Content/images/@list" />
+                <hr />
+            }
+        }
+    </div>
+
+2.4
+
+Here is the J Query script for Pagination, it is using Razor count to get the total no of images.
+
+
+    <script>
+        $("#paging").easyPaging(@count*10, {
+            onSelect: function (page) {
+                $("#output1").html("Total Pages : " + @count.ToString());
+                window.location.href = "#img+"+page;
+                $("#output").html("You are on page " + page);
+
+            }
+        });
+    </script>
+</div>
+
+3: On Home Controller Action Index you get view for Home Page
+
+" public ActionResult Index()
+        {
+            return View();
+        }"
+
+It returns the Home Page with some Sample Data on it
