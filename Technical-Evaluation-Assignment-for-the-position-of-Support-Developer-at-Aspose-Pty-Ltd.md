@@ -35,18 +35,6 @@ Code Behind Explanation
 
 I am using MCV(Model View Controller), when application starts its first hits the a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
 
-# My Markdown
-
-// Pretend there's no spaces between these backticks... got to show it for this wiki
-``` haxe
-class Main
-{
-  static function main()
-  {
-    trace ('hello');
-  }
-}
-```
 
 
 When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
@@ -109,7 +97,7 @@ Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag
 ```
 Here, I am using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer and Save files in Project. This form performs  [HttpPost] action when user hits  “Convert File” (Submit) button, here the control moves to the Http Post Action  Convert(HttpPostedFileBase file) on Home Controller, here is the Action Code,
 
-2.1:
+
 ``` haxe
 public ActionResult Convert(HttpPostedFileBase file)
         {
@@ -132,33 +120,35 @@ public ActionResult Convert(HttpPostedFileBase file)
             return View();
         }
 ```
-# 2.1.1
+# 2.1
 
 In this action it first checks for null or empty files, then it creates the path for file to save it in project using 
 ``` haxe
 Path.Combine(Server.MapPath("~/Content/WordFiles/"),
                                            Path.GetFileName(file.FileName));”
 ```
-# 2.1.2
+# 2.2
 
 Then it saves the
 ``` haxe
 file  file.SaveAs(path);”
 ```
-# 2.1.3 
+# 2.3 
 
 Then it clear the list of old files Uploaded and converted in project 
 ``` haxe
 UploadedFiles.myList.Clear();
  ```
 #
-2.1.4 
+2.4 
 
 Then I am calling GroupDocs.Viewer API send it the path of newly saved path to convert the file
+
 ``` haxe
 ViewGenerator.RenderDocumentAsImages(path);
 ```
-# 2.1.5
+
+# 2.5
 
 I am Converting Document to Images using GroupDocs.Viewer API
 ``` haxe
@@ -195,9 +185,10 @@ I am Converting Document to Images using GroupDocs.Viewer API
 
       ```
 
-# 2.1.6:
+# 2.6
 
-When I am saving the converted File using “Utilities.SaveAsImage(image.PageNumber + "_" + DocumentName, image.Stream);” in this function 
+When I am saving the converted File using “Utilities.SaveAsImage(image.PageNumber + "_" + DocumentName, image.Stream);” in this function
+ 
 ``` haxe
 public static void SaveAsImage(String imageName, Stream imageContent)
         {
@@ -220,16 +211,17 @@ public static void SaveAsImage(String imageName, Stream imageContent)
 ```
 
 In this function I am Saving files to the “Content/images” Folder using this code
+
 ``` haxe
     img.Save(Path.Combine(Path.GetFullPath(HttpContext.Current.Server.MapPath("~/Content/images/")), Path.GetFileNameWithoutExtension(imageName))+(imageName.Remove(1)) + ".Jpeg", ImageFormat.Jpeg);
 
 ```
 
 Then, I am adding the newly added converted files path into a list to display them on View 
+
 ``` haxe
 UploadedFiles.myList.Add((Path.GetFileNameWithoutExtension(imageName)) + (imageName.Remove(1)) + ".Jpeg");
 ```
-
 
 So now we have now completed Uploading the new File, Saving it in our Project, Converting the newly saved file and saving the converted files path in List to display them on User Interface.
 
