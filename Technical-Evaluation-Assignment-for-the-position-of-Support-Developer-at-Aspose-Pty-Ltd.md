@@ -286,7 +286,7 @@ Here is the J Query script for Pagination, it is using Razor count to get the to
     </script>
 </div>
 ```
-#3:
+#3
  On Home Controller Action Index you get view for Home Page
 
 ``` haxe
