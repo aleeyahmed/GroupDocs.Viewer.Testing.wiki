@@ -69,14 +69,14 @@ Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap fo
 
 1:
 
-("'
+<b>
 @{
     ViewBag.Title = "Convet File ";
  }
  <h2>@ViewBag.Title.</h2>
  <h3>@ViewBag.Message</h3>
 
-'")
+</b>
 
 ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
 
