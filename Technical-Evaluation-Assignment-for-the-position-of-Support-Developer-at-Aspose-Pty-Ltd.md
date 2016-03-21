@@ -36,8 +36,8 @@ Code Behind Explanation
 I am using MCV(Model View Controller), when application starts its first hits the a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
 
 When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
-{
-  public static void RegisterRoutes(RouteCollection routes)
+
+
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
@@ -46,7 +46,7 @@ When this application starts, it hits the default action “Convert” on “Hom
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Convert", id = UrlParameter.Optional }
             );
-        }
+  
 Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code,
   public ActionResult Convert()
         {
