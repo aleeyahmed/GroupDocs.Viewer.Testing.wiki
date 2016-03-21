@@ -224,7 +224,7 @@ UploadedFiles.myList.Add((Path.GetFileNameWithoutExtension(imageName)) + (imageN
 
 So now we have now completed Uploading the new File, Saving it in our Project, Converting the newly saved file and saving the converted files path in List to display them on User Interface.
 
-#2.2
+# 3
 
 Now I want to display newly created images and apply pagination on it, for pagination I am using J Query “jquery.paging.min.js”, “jquery.easy-paging.js” and “jquery.paging.js” files. And I am loading my Model to get the list of Images “@model UploadedFiles”
 
@@ -252,7 +252,7 @@ Now I want to display newly created images and apply pagination on it, for pagin
 
 
 ```
-#2.3
+# 4
 
 Here I am using Razor to use C# foreach loop to loop through in UploadedFiles.myList and display these images, and count to provide each file a unique name.
 ``` haxe
@@ -269,7 +269,7 @@ Here I am using Razor to use C# foreach loop to loop through in UploadedFiles.my
         }
     </div>
 ```
-# 2.4
+# 5
 
 Here is the J Query script for Pagination, it is using Razor count to get the total no of images.
 
@@ -286,7 +286,7 @@ Here is the J Query script for Pagination, it is using Razor count to get the to
     </script>
 </div>
 ```
-#3
+# 6
  On Home Controller Action Index you get view for Home Page
 
 ``` haxe
