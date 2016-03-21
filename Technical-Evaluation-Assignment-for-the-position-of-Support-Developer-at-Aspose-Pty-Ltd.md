@@ -48,9 +48,11 @@ class Main
 }
 ```
 
+
 When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
 
- public static void RegisterRoutes(RouteCollection routes)
+``` haxe
+public static void RegisterRoutes(RouteCollection routes)
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
@@ -59,7 +61,10 @@ When this application starts, it hits the default action “Convert” on “Hom
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Convert", id = UrlParameter.Optional }
             );
-        }</b>
+        }
+```
+
+ 
 
 Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code, 
 <b>public ActionResult Convert()
