@@ -37,7 +37,9 @@ I am using MCV(Model View Controller), when application starts its first hits th
 
 When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
 
-("'
+
+("`
+
   public static void RegisterRoutes(RouteCollection routes)
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
@@ -49,18 +51,20 @@ When this application starts, it hits the default action “Convert” on “Hom
             );
         }
 
-'")
+
+ `")
+
+Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code, 
+("`
 
 
-Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code,
 
-("'
   public ActionResult Convert()
         {
             return View();
 
         }
-'")
+`") 
 Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
 
 1:
