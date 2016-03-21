@@ -33,7 +33,7 @@ You will need .NET Framework 4.5.2 and Visual Studio 2015 to run this applicatio
 
 # Code Behind Explanation
 
-I am using MCV(Model View Controller), when application starts its first hits the a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
+I am using MCV(Model View Controller), when application starts its first hits a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
 
 
 
