@@ -64,7 +64,7 @@ public ActionResult Convert()
  
 Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
 
-# 1:
+# 1
 
 ``` haxe
 @{
@@ -78,7 +78,7 @@ ViewBag is a dynamic object, which means you can put whatever you want in to it;
 
 Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag.Message.
 
-# 2:
+# 2
 
 
 ``` haxe
@@ -139,8 +139,7 @@ Then it clear the list of old files Uploaded and converted in project
 ``` haxe
 UploadedFiles.myList.Clear();
  ```
-#
-2.4 
+# 2.4 
 
 Then I am calling GroupDocs.Viewer API send it the path of newly saved path to convert the file
 
@@ -151,7 +150,9 @@ ViewGenerator.RenderDocumentAsImages(path);
 # 2.5
 
 I am Converting Document to Images using GroupDocs.Viewer API
+
 ``` haxe
+
   public static void RenderDocumentAsImages(String DocumentName,String DocumentPassword=null)
         {
             //ExStart:RenderAsImage
@@ -182,9 +183,7 @@ I am Converting Document to Images using GroupDocs.Viewer API
             //ExEnd:RenderAsImage
 
         }
-
-      ```
-
+```
 # 2.6
 
 When I am saving the converted File using “Utilities.SaveAsImage(image.PageNumber + "_" + DocumentName, image.Stream);” in this function
