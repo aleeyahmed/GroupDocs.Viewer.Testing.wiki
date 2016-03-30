@@ -88,10 +88,10 @@ Then, On Convert View  application is using **Razor** to use C# in view, **Html*
     </script>
 </div>
 ```
-# 1
+Code explanation
+# ViewBag
 
-
-
+ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
 ``` haxe
 @{
     ViewBag.Title = "Convet File ";
@@ -100,12 +100,10 @@ Then, On Convert View  application is using **Razor** to use C# in view, **Html*
  <h3>@ViewBag.Message</h3>
 
 ```
-ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
 
-Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag.Message.
-
-# 2
-
+# Upload File
+Here, application is using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer. 
+This form performs **[HttpPost]** action when user hits **Convert File** (Submit) button,the control moves to the Http Post Action  **Convert(HttpPostedFileBase file)** on Home Controller
 
 ``` haxe
 @using (Html.BeginForm("Convert",
@@ -121,7 +119,7 @@ Using razor syntax “@” I am declaring two objects ViewBag.Title and @ViewBag
 }
 
 ```
-Here, I am using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer and Save files in Project. This form performs  [HttpPost] action when user hits  “Convert File” (Submit) button, here the control moves to the Http Post Action  Convert(HttpPostedFileBase file) on Home Controller, here is the Action Code,
+
 
 
 ``` haxe
