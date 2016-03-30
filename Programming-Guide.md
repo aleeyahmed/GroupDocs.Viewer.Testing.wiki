@@ -1,4 +1,4 @@
-
+# Application Start-Up
 When this application starts, it hits the default action **Convert** on **Home** Controller in the **RouteConfig.cs** here is the code to call the default controller.
 
 ``` haxe
@@ -23,8 +23,8 @@ public ActionResult Convert()
 
         }
 ```
- 
-On Convert View  application is using **Razor** to use C# in view, **Html** and **Bootstrap** for designing, here is the code for View:
+# File Conversion 
+Convert View  application is using **Razor** to use C# in view, **Html** and **Bootstrap** for designing, here is the code for View:
 
 ``` haxe
 @{
@@ -88,7 +88,7 @@ On Convert View  application is using **Razor** to use C# in view, **Html** and 
     </script>
 </div>
 ```
-Code explanation
+**Code explanation**
 # ViewBag
 
 ViewBag is a dynamic object, which means you can put whatever you want in to it; the ViewBag object has no defined properties until you put something inside it.
