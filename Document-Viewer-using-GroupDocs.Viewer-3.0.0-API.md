@@ -37,5 +37,8 @@ Project File is created in **Microsoft Visual Studio 2015**. To run application 
 
 [[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/2.PNG|alt=octocat]]
 
+After Successful build, in your application upload your file and hit **Convert** button, it will look like this
+
+[[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/4.PNG|alt=octocat]]
 
 
