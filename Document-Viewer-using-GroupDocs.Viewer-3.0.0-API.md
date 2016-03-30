@@ -1,6 +1,6 @@
 # Introduction
 
-Technical Evaluation Assignment for the position of Support Developer at Aspose Pty Ltd to Create a Document Viewer in ASP.NET using GroupDocs.Viewer 3.0.0 API, ASP.NET by Ali Ahmed Sahi
+Document Viewer is MVC ASP.NET application which allows you to view your documents online, using GroupDocs.Viewer API.
 
 GroupDocs.Viewer is a powerful document viewer component that allows you to display over 50 document formats in your .NET applications. The viewer can both rasterize documents and convert them to SVG+HTML+CSS, delivering true-text high-fidelity rendering. Supported file formats include:
 
@@ -13,9 +13,14 @@ AutoCAD
 Image files (TIFF, JPG, BMP, GIF, TIFF, etc.)
 and many more formats.
 
-# Background
+#  Features Overview
 
-I Cretated this application as a Assignment for the postion of Support Developer as Aspose Pty Ltd.
+Feature | Explanation
+------------ | -------------
+Uploading |You can upload your file to view online, with above mentioned file formats.
+Converting|You can convert your uploaded file to display it in your browser.
+Scrolling |You can scroll within your document.
+Pagination|You can move next,previous and specific page using pagination
 
 # Solution
 
