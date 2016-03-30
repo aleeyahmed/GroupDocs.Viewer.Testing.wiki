@@ -1,8 +1,5 @@
-I am using MCV(Model View Controller), when application starts its first hits a Particular Controller, Controller calls a particular View, and depending on business logic View call’s Model.
 
-
-
-When this application starts, it hits the default action “Convert” on “Home” Controller in the “RouteConfig.cs” here is the code to call the default controller.
+When this application starts, it hits the default action **Convert** on **Home** Controller in the **RouteConfig.cs** here is the code to call the default controller.
 
 ``` haxe
 public static void RegisterRoutes(RouteCollection routes)
@@ -17,7 +14,7 @@ public static void RegisterRoutes(RouteCollection routes)
         }
 ```
 
-Then, Convert Action on the Home Controller simple returns the view for Convert Page, here is the  Convert Action Code, 
+Then, Convert Action on the Home Controller simple returns the **View** for Convert Page, here is the  Convert Action Code, 
 
 ``` haxe
 public ActionResult Convert()
@@ -27,9 +24,73 @@ public ActionResult Convert()
         }
 ```
  
-Then, On Convert View I am using Razaor to use C# in view, Html and bootstrap for designing, here is the code for View I’ll explain each step in the View below:
+Then, On Convert View  application is using **Razor** to use C# in view, **Html** and **Bootstrap** for designing, here is the code for View:
 
+``` haxe
+@{
+    ViewBag.Title = "Convet File ";
+}
+<h2>@ViewBag.Title.</h2>
+<h3>@ViewBag.Message</h3>
+@using (Html.BeginForm("Convert",
+                                    "Home",
+                                    FormMethod.Post,
+                                    new { enctype = "multipart/form-data" }))
+{
+    <label for="file">Upload File:</label>
+    <input type="file" name="file" id="file" /><br><br>
+    <input type="submit" value="Convert File" />
+    <br><br>
+    @ViewBag.Message
+}
+@using GroupDocs.Viewer.Testing.Models
+@model  UploadedFiles
+<div class="row">
+    <div class="col-lg-2" style="height:500px; margin-top:100px">
+        <h4>
+            <div id="output1"></div>
+            <ol id="paging">
+                <li>Prev</li>
+                <li>Page #n</li>
+                <li>Page #n</li>
+                <li>Next</li>
+            </ol>
+            <div id="output"></div>
+        </h4>
+    </div>
+    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script src="~/Content/jquery.paging.js"></script>
+    <script src="~/Content/jquery.easy-paging.js"></script>
+    <script src="~/Content/jquery.paging.min.js"></script>
+    @{int count = 0; }
+
+
+    <div class="col-md-10 text-center " style="overflow:scroll; height:1000px; border:groove;">
+        @{
+            foreach (string list in UploadedFiles.myList)
+            {
+                count++;
+                <h3>@count</h3>
+                <img id="img+@count.ToString()" src="/Content/images/@list" />
+                <hr />
+            }
+        }
+    </div>
+    <script>
+        $("#paging").easyPaging(@count*10, {
+            onSelect: function (page) {
+                $("#output1").html("Total Pages : " + @count.ToString());
+                window.location.href = "#img+"+page;
+                $("#output").html("You are on page " + page);
+
+            }
+        });
+    </script>
+</div>
+```
 # 1
+
+
 
 ``` haxe
 @{
