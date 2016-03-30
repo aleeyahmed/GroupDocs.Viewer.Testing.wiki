@@ -24,7 +24,7 @@ Document Pagination|You can move next,previous and to a specific page using pagi
 
 # How to Run Application
 
-Application is hosted on [https://github.com/aleeyahmed/GroupDocs.Viewer.Testing.git](Github). You can either download the ZIP file from here or clone the repository of Github using your favorite Github client.
+Application is hosted on[Github](https://github.com/aleeyahmed/GroupDocs.Viewer.Testing.git). You can either download the ZIP file from here or clone the repository of Github using your favorite Github client.
 
 In case you download the ZIP file, extract the folders on your local disk. The extracted files and folders will look like following image:
 [[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/1.PNG|alt=octocat]]
