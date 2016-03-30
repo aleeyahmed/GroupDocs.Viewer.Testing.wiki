@@ -17,8 +17,8 @@ and many more formats.
 
 Feature | Explanation
 ------------ | -------------
-Uploading |You can upload your file to view online, with above mentioned file formats.
-Converting|You can convert your uploaded file to display it in your browser.
-Scrolling |You can scroll within your document.
-Pagination|You can move next,previous and to a specific page using pagination
+Uploading File |You can upload your file to view online, with above mentioned file formats.
+Converting File|You can convert your uploaded file to display it in your browser.
+Scrolling Document |You can scroll within your document.
+Document Pagination|You can move next,previous and to a specific page using pagination
 
