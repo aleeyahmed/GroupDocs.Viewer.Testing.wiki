@@ -14,7 +14,7 @@ public static void RegisterRoutes(RouteCollection routes)
         }
 ```
 
-Then, Convert Action on the Home Controller simple returns the **View** for Convert Page, here is the  Convert Action Code, 
+Convert Action on the Home Controller simple returns the **View** for Convert Page, here is the  Convert Action Code, 
 
 ``` haxe
 public ActionResult Convert()
@@ -24,7 +24,7 @@ public ActionResult Convert()
         }
 ```
  
-Then, On Convert View  application is using **Razor** to use C# in view, **Html** and **Bootstrap** for designing, here is the code for View:
+On Convert View  application is using **Razor** to use C# in view, **Html** and **Bootstrap** for designing, here is the code for View:
 
 ``` haxe
 @{
@@ -102,7 +102,7 @@ ViewBag is a dynamic object, which means you can put whatever you want in to it;
 ```
 
 # Upload File
-Here, application is using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer. 
+Application is using html tags to upload file and save it into my project, and convert the file using GroupDocs.Viewer. 
 This form performs **[HttpPost]** action when user hits **Convert File** (Submit) button,the control moves to the Http Post Action  **Convert(HttpPostedFileBase file)** on Home Controller
 
 ``` haxe
@@ -119,9 +119,8 @@ This form performs **[HttpPost]** action when user hits **Convert File** (Submit
 }
 
 ```
-
-
-
+# Post Method
+ If uploaded file is not null, it stores files in project and the **RenderDocumentAsImages** using **GroupDocs.Viewer API** 
 ``` haxe
 public ActionResult Convert(HttpPostedFileBase file)
         {
