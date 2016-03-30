@@ -1,6 +1,6 @@
 # Introduction
 
-Document Viewer is MVC ASP.NET application which allows you to view your documents online, using GroupDocs.Viewer API.
+Document Viewer is **MVC ASP.NET** application which allows you to view your documents online, using **GroupDocs.Viewer API**.
 
 GroupDocs.Viewer is a powerful document viewer component that allows you to display over 50 document formats in your .NET applications. The viewer can both rasterize documents and convert them to SVG+HTML+CSS, delivering true-text high-fidelity rendering. Supported file formats include:
 
