@@ -24,7 +24,18 @@ Document Pagination|You can move next,previous and to a specific page using pagi
 
 # How to Run Application
 
-Application is hosted on[Github](https://github.com/aleeyahmed/GroupDocs.Viewer.Testing.git). You can either download the ZIP file from here or clone the repository of Github using your favorite Github client.
+Application is hosted on [Github](https://github.com/aleeyahmed/GroupDocs.Viewer.Testing.git). You can either download the ZIP file from here or clone the repository of Github using your favorite Github client.
 
 In case you download the ZIP file, extract the folders on your local disk. The extracted files and folders will look like following image:
 [[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/1.PNG|alt=octocat]]
+
+Open Folder GroupDocs.Viewer.Testing and you will project files.
+
+[[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/3.PNG|alt=octocat]]
+
+Project File is created in **Microsoft Visual Studio 2015**. To run application open solution file in visual studio 2015 and build the project, application will **Restore Packages** used in application.
+
+[[https://github.com/aleeyahmed/GroupDocs.Viewer.Testing/blob/Images/2.PNG|alt=octocat]]
+
+
+
